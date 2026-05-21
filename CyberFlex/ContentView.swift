@@ -2,23 +2,19 @@
 //  ContentView.swift
 //  CyberFlex
 //
-//  Created by Phil Legg on 18/05/2026.
-//
 
 import SwiftUI
 
 struct ContentView: View {
+    @Bindable var game: GameState
+    @Bindable var soundtrack: SoundtrackPlayer
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
+        DesktopView(game: game, soundtrack: soundtrack)
+            .preferredColorScheme(.dark)
     }
 }
 
 #Preview {
-    ContentView()
+    ContentView(game: GameState(), soundtrack: SoundtrackPlayer())
 }
